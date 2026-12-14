@@ -3,38 +3,38 @@
 A logistic regression spam filter, built as a learning project to practice
 text classification and honest evaluation on an imbalanced dataset.
 
-## Dataset
+## Dataset.
 
-**SMS Spam Collection** 
-Almeida, T. & Hidalgo, J. (2011). SMS Spam Collection [Dataset]. 
-UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84.
-
-It contains 5,572 English SMS messages labeled `ham` (legitimate) or `spam`.
+**SMS Spam Collection**: 5,574 English SMS messages labeled `ham` (legitimate) or `spam`.
 The file has two tab-separated columns: the label and the message text.
 
 **How to get it**
 
-1. Download the dataset from the UCI link above and unzip it.
+1. Download the dataset from the [UCI page](https://archive.ics.uci.edu/dataset/228/) and unzip it.
 2. Put the file named `SMSSpamCollection` in the same folder as the notebook.
 3. Open the notebook from that folder and run all cells.
 
 The dataset belongs to its authors and is not modified here. Please see the
 UCI page for its terms of use.
 
+Credit: Almeida, T. & Hidalgo, J. (2011). SMS Spam Collection [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84
 ## Method
 
-1. **Cleaning:** removed 403 exact duplicate messages (5,572 to 5,169 rows).
-   The dataset is imbalanced: 4,516 ham and 653 spam (12.6% spam).
-2. **Split before processing:** 80/20 train/test split, stratified by label,
-   `random_state=42` (4,135 train / 1,034 test). Both sets have about 12.6% spam.
+1. **Loading:** the file is read with `quoting=csv.QUOTE_NONE`. With pandas'
+   default quote handling it returned 5,572 rows instead of the 5,574 listed
+   on the dataset page.
+2. **Cleaning:** removed 403 exact duplicate messages (5,574 to 5,171 rows).
+   The dataset is imbalanced: 4,518 ham and 653 spam (12.6% spam).
+3. **Split before processing:** 80/20 train/test split, stratified by label,
+   `random_state=42` (4,136 train / 1,035 test). Both sets have about 12.6% spam.
    A check confirms that no message appears in both sets.
-3. **Features:** bag of words with `CountVectorizer`. The vocabulary
-   (7,680 words) is learned from the training set only.
-4. **Model:** `LogisticRegression(max_iter=1000)` from scikit-learn.
+4. **Features:** bag of words with `CountVectorizer`. The vocabulary
+   (7,669 words) is learned from the training set only.
+5. **Model:** `LogisticRegression(max_iter=1000)` from scikit-learn.
 
 ## Results
 
-Evaluated on the held-out test set (903 ham, 131 spam):
+Evaluated on the held-out test set (904 ham, 131 spam):
 
 | Class | Precision | Recall |  F1  |
 |-------|-----------|--------|------|
@@ -50,7 +50,6 @@ filter really is, so the spam precision and recall are the numbers to read.
 - Of 131 real spam messages, 111 were caught and 20 slipped through (recall 0.85).
 - Only 4 real messages were wrongly flagged as spam.
 
-
 ## Limitations
 
 - The test set has only 131 spam messages, so each one moves recall by about
@@ -60,10 +59,3 @@ filter really is, so the spam precision and recall are the numbers to read.
   "Ok..." are still in the data.
 - Short repeated replies were removed as duplicates, which makes the task
   slightly harder than real message traffic.
-
-
-## Credit
-
-Dataset: Almeida, T.A., Gómez Hidalgo, J.M., Yamakami, A. (2011).
-*Contributions to the study of SMS spam filtering: new collection and results.*
-Proceedings of the 2011 ACM Symposium on Document Engineering (DocEng'11).
